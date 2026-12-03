@@ -1,9 +1,9 @@
-import datetime
-from sqlalchemy import DateTime, String
-from sqlalchemy.orm import Mapped,mapped_column
-from app.core.database import Base
-from datetime import datetime,timezone
+from datetime import datetime, timezone
 
+from sqlalchemy import DateTime, String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.core.database import Base
 
 
 class Revokedtoken(Base):

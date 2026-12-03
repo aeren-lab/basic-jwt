@@ -1,14 +1,8 @@
-from operator import mod
-from app.core.config import settings
-from app.models import revoked_tokens
+from datetime import datetime, timedelta, timezone
+
+from app.models.auth import UserAuth
 from app.models.revoked_tokens import Revokedtoken
 from tests.conftest import TestingSessionLocal
-from app.models.auth import UserAuth
-import jwt
-
-from datetime import timedelta,datetime,timezone
-
-
 
 #1 test the register the user
 
@@ -201,7 +195,7 @@ def test_expired_revoked_tokens(client):
     response = db.query(Revokedtoken).filter(Revokedtoken.jti == "expired-test-jti").first()
     db.close() 
     
-    assert response == None
+    assert response is None
 
 # 15 test the refresh token
 def test_refresh_token_success(client):

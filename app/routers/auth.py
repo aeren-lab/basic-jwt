@@ -1,26 +1,51 @@
-from fastapi import APIRouter,Depends,Request
-from app.models.auth import UserAuth
-from app.schemas.auth import (UserCreate,UserResponse,
-                                UserLogin,TokenResponse,
-                                RefreshTokenRequest,RoleUpdate,ChangePasswordRequest,
-                                ForgotPasswordRequest,ResetPasswordRequest,VerifyEmailRequest,
-                                DeactivateAccountRequest, SessionResponse, LoginHistoryResponse)
-from app.services.auth import (update_user_role_service, user_register_service,
-                                user_login_service,
-                                user_logout_service,cleanup_expired_tokens_service,
-                                refresh_token_service,update_user_role_service,
-                                user_delete,change_password,forgot_password_service,
-                                reset_password_service,request_email_verification_service,
-                                verify_email_service,deactivate_account_service,
-                                get_user_sessions_service, revoke_session_service,
-                                get_login_history_service)
-from sqlalchemy.orm import Session
-from app.core.database import get_db
-from app.core.dependencies import (get_current_active_user,require_admin,security,
-                    require_role, require_permission, require_verified_user)
+from fastapi import APIRouter, Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials
-from app.core.rate_limiter import limiter
+from sqlalchemy.orm import Session
 
+from app.core.database import get_db
+from app.core.dependencies import (
+    get_current_active_user,
+    require_admin,
+    require_permission,
+    require_role,
+    require_verified_user,
+    security,
+)
+from app.core.rate_limiter import limiter
+from app.models.auth import UserAuth
+from app.schemas.auth import (
+    ChangePasswordRequest,
+    DeactivateAccountRequest,
+    ForgotPasswordRequest,
+    LoginHistoryResponse,
+    RefreshTokenRequest,
+    ResetPasswordRequest,
+    RoleUpdate,
+    SessionResponse,
+    TokenResponse,
+    UserCreate,
+    UserLogin,
+    UserResponse,
+    VerifyEmailRequest,
+)
+from app.services.auth import (
+    change_password,
+    cleanup_expired_tokens_service,
+    deactivate_account_service,
+    forgot_password_service,
+    get_login_history_service,
+    get_user_sessions_service,
+    refresh_token_service,
+    request_email_verification_service,
+    reset_password_service,
+    revoke_session_service,
+    update_user_role_service,
+    user_delete,
+    user_login_service,
+    user_logout_service,
+    user_register_service,
+    verify_email_service,
+)
 
 router = APIRouter(prefix="/auth",
                    tags=["auth"] )

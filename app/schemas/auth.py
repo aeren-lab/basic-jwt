@@ -1,8 +1,6 @@
 from datetime import datetime
-from pydantic import BaseModel,Field,EmailStr
 
-
-
+from pydantic import BaseModel, EmailStr, Field
 
 
 class UserCreate(BaseModel):

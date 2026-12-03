@@ -3,12 +3,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-from main import app
-from app.core.database import Base, get_db
 from app.core.config import settings
-from app.models.sessions import UserSession
-from app.models.login_history import LoginHistory
+from app.core.database import Base, get_db
 from app.core.rate_limiter import limiter
+from app.models.login_history import LoginHistory  # noqa: F401
+from app.models.sessions import UserSession  # noqa: F401
+from main import app
 
 # 1. Connect to jwt_learn_test
 TEST_DATABASE_URL = settings.database_url.rsplit("/", 1)[0] + "/jwt_learn_test"

@@ -1,13 +1,15 @@
-import datetime
-from app.core.config import settings
-from app.core.security import (verify_password,hashpassword,
-                                create_access_token,
-                                create_refresh_token)
+from datetime import timedelta
+
 import jwt
 import pytest
-from datetime import timedelta,datetime,timezone
 
-
+from app.core.config import settings
+from app.core.security import (
+    create_access_token,
+    create_refresh_token,
+    hashpassword,
+    verify_password,
+)
 
 
 #1 check the vefify the password
@@ -26,8 +28,8 @@ def test_verifyed_password():
     wrong_password = "SuperSecret123123"
     
 
-    assert verify_password(wrong_password,hashed_password) == False
-    assert verify_password(plain_password,hashed_password) == True
+    assert not verify_password(wrong_password,hashed_password)
+    assert verify_password(plain_password,hashed_password)
 
 #3 check creation of token
 def test_create_access_token():
@@ -39,7 +41,7 @@ def test_create_access_token():
     )
     assert decode["sub"] == "1"
     assert decode["role"] =="user"
-    assert decode["exp"]  !=  None
+    assert decode["exp"] is not None
 
 #4 check the expirey
 def test_expired_access_token():
@@ -65,7 +67,7 @@ def test_uuid_implimentation():
         key= settings.secret_key,
         algorithms= [settings.algorithm]
     )
-    assert decode.get("jti") != None
+    assert decode.get("jti") is not None
 
 #6 check the refresh token creation
 def test_creating_refresh_token(client):

@@ -1,7 +1,8 @@
 from getpass import getpass
+
 from app.core.database import SessionLocal
-from app.models.auth import UserAuth
 from app.core.security import hashpassword
+from app.models.auth import UserAuth
 
 
 def create_admin() -> None:

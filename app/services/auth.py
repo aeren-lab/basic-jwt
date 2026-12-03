@@ -1,18 +1,29 @@
+from datetime import datetime, timedelta, timezone
+
+import jwt
+from fastapi import HTTPException, status
 from starlette.status import HTTP_400_BAD_REQUEST, HTTP_401_UNAUTHORIZED, HTTP_404_NOT_FOUND
+
 from app.core.config import settings
-from app.models import login_history
+from app.core.security import (
+    create_access_token,
+    create_email_verification_token,
+    create_refresh_token,
+    create_reset_token,
+    hashpassword,
+    verify_password,
+)
 from app.models.auth import UserAuth
-from app.models.sessions import UserSession
 from app.models.login_history import LoginHistory
 from app.models.revoked_tokens import Revokedtoken
-from fastapi import HTTPException,status
-from app.core.security import (create_reset_token, hashpassword,create_access_token,
-                            create_refresh_token,verify_password, create_email_verification_token)
-from app.schemas.auth import (UserResponse, TokenResponse, ForgotPasswordRequest,
-                            ResetPasswordRequest, VerifyEmailRequest, DeactivateAccountRequest)
-import jwt
-from datetime import datetime,timezone,timedelta
-
+from app.models.sessions import UserSession
+from app.schemas.auth import (
+    DeactivateAccountRequest,
+    ForgotPasswordRequest,
+    ResetPasswordRequest,
+    TokenResponse,
+    VerifyEmailRequest,
+)
 
 
 def user_register_service(db,data) -> UserAuth:
@@ -473,7 +484,7 @@ def deactivate_account_service(db, data: DeactivateAccountRequest, current_user:
 def get_user_sessions_service(db, current_user: UserAuth) -> list[UserSession]:
     return (
         db.query(UserSession)
-        .filter(UserSession.user_id == current_user.id, UserSession.is_revoked == False)
+        .filter(UserSession.user_id == current_user.id, UserSession.is_revoked.is_(False))
         .order_by(UserSession.last_active_at.desc())
         .all()
     )
