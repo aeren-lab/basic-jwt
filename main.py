@@ -1,5 +1,6 @@
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
@@ -9,7 +10,11 @@ from app.core.database import get_db
 from app.core.rate_limiter import limiter
 from app.routers import auth
 
-app = FastAPI()
+app = FastAPI(
+    title="FastAPI JWT Auth API",
+    description="Production-ready Authentication & Authorization API with JWT, Refresh Rotation, RBAC, Multi-Device Sessions, Login History, Rate Limiting, and Brute-Force Protection.",
+    version="1.0.0",
+)
 
 origins = [
     "http://localhost:5173",
@@ -35,6 +40,10 @@ def home():
     return {
         "message":"welcome to home"
     }
+
+@app.get("/ui", include_in_schema=False)
+def frontend_ui():
+    return FileResponse("frontend/index.html")
 
 @app.get("/health")
 def health_check(db: Session = Depends(get_db)):

@@ -982,6 +982,14 @@ def test_health_endpoint(client):
     assert res.json() == {"status": "healthy", "database": "connected"}
 
 
+# 53 test /ui serves frontend login page
+def test_frontend_ui(client):
+    res = client.get("/ui")
+    assert res.status_code == 200
+    assert "JWT Auth Portal" in res.text
+
+
+
 
 
 
