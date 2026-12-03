@@ -135,7 +135,7 @@
         <button class="tab" id="tab-register" onclick="switchMode('register')">Register</button>
       </div>
 
-      <form id="auth-form">
+      <form id="auth-form" autocomplete="off">
         <label for="email">Email</label>
         <input id="email" type="email" placeholder="you@example.com" required />
 
@@ -188,6 +188,7 @@
   <script>
     const API_BASE = window.location.port === "5173" ? "http://localhost:8000" : "";
     let mode = "login";
+    let accessToken = null;
 
     function switchMode(newMode) {
       mode = newMode;
@@ -223,15 +224,14 @@
     }
 
     async function loadProfile() {
-      const token = localStorage.getItem("access_token");
-      if (!token) return;
+      if (!accessToken) return;
 
       const res = await fetch(API_BASE + "/auth/me", {
-        headers: { Authorization: "Bearer " + token }
+        headers: { Authorization: "Bearer " + accessToken }
       });
 
       if (!res.ok) {
-        localStorage.removeItem("access_token");
+        accessToken = null;
         return;
       }
 
@@ -271,12 +271,14 @@
         }
 
         if (mode === "register") {
+          document.getElementById("auth-form").reset();
           showMessage("message", "Account created! Please sign in.", "success");
           switchMode("login");
           return;
         }
 
-        localStorage.setItem("access_token", data.access_token);
+        accessToken = data.access_token;
+        document.getElementById("auth-form").reset();
         await loadProfile();
       } catch (err) {
         showMessage("message", "Could not connect to server.", "error");
@@ -340,20 +342,21 @@
     });
 
     async function logout() {
-      const token = localStorage.getItem("access_token");
-      if (token) {
+      if (accessToken) {
         await fetch(API_BASE + "/auth/logout", {
           method: "POST",
-          headers: { Authorization: "Bearer " + token }
+          headers: { Authorization: "Bearer " + accessToken }
         }).catch(() => {});
       }
+      accessToken = null;
       localStorage.removeItem("access_token");
+      document.getElementById("auth-form").reset();
       document.getElementById("welcome-section").style.display = "none";
       document.getElementById("auth-section").style.display = "block";
       clearMessage("message");
     }
 
-    loadProfile();
+    localStorage.removeItem("access_token");
   </script>
 </body>
 </html>
