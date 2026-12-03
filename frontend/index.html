@@ -73,6 +73,17 @@
       transition: background 0.2s;
     }
     button.primary:hover { background: #2563eb; }
+    button.link-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    button.link-btn:hover { text-decoration: underline; }
     button.logout {
       width: 100%;
       padding: 11px;
@@ -92,6 +103,7 @@
       border-radius: 8px;
       font-size: 0.88rem;
       display: none;
+      word-break: break-word;
     }
     .msg.error { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
     .msg.success { display: block; background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
@@ -105,6 +117,10 @@
       color: #93c5fd;
       font-size: 0.8rem;
       margin: 6px 4px;
+    }
+    .divider {
+      border-top: 1px solid #334155;
+      margin: 18px 0;
     }
   </style>
 </head>
@@ -128,7 +144,34 @@
 
         <button class="primary" type="submit" id="submit-btn">Sign In</button>
       </form>
+      <button class="link-btn" id="forgot-link" onclick="showForgot()">Forgot password?</button>
       <div id="message" class="msg"></div>
+    </div>
+
+    <div id="forgot-section" style="display: none;">
+      <h1>Reset Password</h1>
+      <p class="subtitle">Request a reset token and set a new password</p>
+
+      <form id="forgot-form">
+        <label for="forgot-email">Registered Email</label>
+        <input id="forgot-email" type="email" placeholder="you@example.com" required />
+        <button class="primary" type="submit">Send Reset Token</button>
+      </form>
+
+      <div class="divider"></div>
+
+      <form id="reset-form">
+        <label for="reset-token">Reset Token</label>
+        <input id="reset-token" type="text" placeholder="Paste reset token" required />
+
+        <label for="new-password">New Password</label>
+        <input id="new-password" type="password" placeholder="Minimum 8 characters" minlength="8" required />
+
+        <button class="primary" type="submit">Update Password</button>
+      </form>
+
+      <button class="link-btn" onclick="backToLogin()">Back to Login</button>
+      <div id="forgot-message" class="msg"></div>
     </div>
 
     <div id="welcome-section" class="welcome-box">
@@ -151,19 +194,32 @@
       document.getElementById("tab-login").classList.toggle("active", mode === "login");
       document.getElementById("tab-register").classList.toggle("active", mode === "register");
       document.getElementById("submit-btn").textContent = mode === "login" ? "Sign In" : "Create Account";
-      clearMessage();
+      document.getElementById("forgot-link").style.display = mode === "login" ? "block" : "none";
+      clearMessage("message");
     }
 
-    function showMessage(text, type) {
-      const el = document.getElementById("message");
+    function showMessage(id, text, type) {
+      const el = document.getElementById(id);
       el.textContent = text;
       el.className = "msg " + type;
     }
 
-    function clearMessage() {
-      const el = document.getElementById("message");
+    function clearMessage(id) {
+      const el = document.getElementById(id);
       el.className = "msg";
       el.textContent = "";
+    }
+
+    function showForgot() {
+      document.getElementById("auth-section").style.display = "none";
+      document.getElementById("forgot-section").style.display = "block";
+      clearMessage("forgot-message");
+    }
+
+    function backToLogin() {
+      document.getElementById("forgot-section").style.display = "none";
+      document.getElementById("auth-section").style.display = "block";
+      switchMode("login");
     }
 
     async function loadProfile() {
@@ -189,12 +245,13 @@
       document.getElementById("user-verified").textContent = user.is_verified ? "Verified" : "Unverified";
 
       document.getElementById("auth-section").style.display = "none";
+      document.getElementById("forgot-section").style.display = "none";
       document.getElementById("welcome-section").style.display = "block";
     }
 
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      clearMessage();
+      clearMessage("message");
 
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
@@ -209,12 +266,12 @@
         const data = await res.json();
 
         if (!res.ok) {
-          showMessage(data.detail || "Request failed", "error");
+          showMessage("message", data.detail || "Request failed", "error");
           return;
         }
 
         if (mode === "register") {
-          showMessage("Account created! Please sign in.", "success");
+          showMessage("message", "Account created! Please sign in.", "success");
           switchMode("login");
           return;
         }
@@ -222,7 +279,63 @@
         localStorage.setItem("access_token", data.access_token);
         await loadProfile();
       } catch (err) {
-        showMessage("Could not connect to server.", "error");
+        showMessage("message", "Could not connect to server.", "error");
+      }
+    });
+
+    document.getElementById("forgot-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMessage("forgot-message");
+
+      const email = document.getElementById("forgot-email").value.trim();
+      try {
+        const res = await fetch(API_BASE + "/auth/forgot-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showMessage("forgot-message", data.detail || "Request failed", "error");
+          return;
+        }
+
+        if (data.reset_token) {
+          document.getElementById("reset-token").value = data.reset_token;
+          showMessage("forgot-message", "Reset token generated and auto-filled below!", "success");
+        } else {
+          showMessage("forgot-message", data.message, "success");
+        }
+      } catch (err) {
+        showMessage("forgot-message", "Could not connect to server.", "error");
+      }
+    });
+
+    document.getElementById("reset-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMessage("forgot-message");
+
+      const token = document.getElementById("reset-token").value.trim();
+      const new_password = document.getElementById("new-password").value;
+
+      try {
+        const res = await fetch(API_BASE + "/auth/reset-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, new_password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showMessage("forgot-message", data.detail || "Reset failed", "error");
+          return;
+        }
+
+        backToLogin();
+        showMessage("message", "Password reset successfully! Please sign in.", "success");
+      } catch (err) {
+        showMessage("forgot-message", "Could not connect to server.", "error");
       }
     });
 
@@ -237,7 +350,7 @@
       localStorage.removeItem("access_token");
       document.getElementById("welcome-section").style.display = "none";
       document.getElementById("auth-section").style.display = "block";
-      clearMessage();
+      clearMessage("message");
     }
 
     loadProfile();
