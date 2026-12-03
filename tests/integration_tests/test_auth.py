@@ -981,6 +981,14 @@ def test_successful_login_resets_failed_attempts(client):
     assert ok_res2.status_code == 200
 
 
+# 52 test /health endpoint reports healthy and connected database
+def test_health_endpoint(client):
+    res = client.get("/health")
+    assert res.status_code == 200
+    assert res.json() == {"status": "healthy", "database": "connected"}
+
+
+
 
 
 

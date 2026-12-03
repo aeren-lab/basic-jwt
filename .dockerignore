@@ -1,0 +1,11 @@
+.venv/
+.env
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+LEARNING_PLAN.md 
+SHIPPING_GUIDE.md
+future.md
