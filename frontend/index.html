@@ -137,10 +137,10 @@
 
       <form id="auth-form" autocomplete="off">
         <label for="email">Email</label>
-        <input id="email" type="email" placeholder="you@example.com" required />
+        <input id="email" type="email" autocomplete="off" placeholder="you@example.com" required />
 
         <label for="password">Password</label>
-        <input id="password" type="password" placeholder="Minimum 8 characters" minlength="8" required />
+        <input id="password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" minlength="8" required />
 
         <button class="primary" type="submit" id="submit-btn">Sign In</button>
       </form>
@@ -357,6 +357,20 @@
     }
 
     localStorage.removeItem("access_token");
+
+    function clearAllForms() {
+      document.getElementById("auth-form").reset();
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("forgot-email").value = "";
+      document.getElementById("reset-token").value = "";
+      document.getElementById("new-password").value = "";
+    }
+
+    window.addEventListener("pageshow", () => {
+      clearAllForms();
+      setTimeout(clearAllForms, 50);
+    });
   </script>
 </body>
 </html>

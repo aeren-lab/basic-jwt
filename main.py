@@ -43,7 +43,7 @@ def home():
 
 @app.get("/ui", include_in_schema=False)
 def frontend_ui():
-    return FileResponse("frontend/index.html")
+    return FileResponse("frontend/index.html", headers={"Cache-Control": "no-store"})
 
 @app.get("/health")
 def health_check(db: Session = Depends(get_db)):
