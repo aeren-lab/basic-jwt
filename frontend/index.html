@@ -14,19 +14,22 @@
       justify-content: center;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
       color: #f8fafc;
-      padding: 20px;
+      padding: 24px;
     }
     .card {
       width: 100%;
-      max-width: 420px;
-      background: rgba(30, 41, 59, 0.9);
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 16px;
       padding: 32px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: max-width 0.25s ease;
     }
+    .card.wide { max-width: 780px; }
     h1 { font-size: 1.5rem; margin-bottom: 6px; text-align: center; }
-    .subtitle { color: #94a3b8; font-size: 0.9rem; text-align: center; margin-bottom: 24px; }
+    h2 { font-size: 1.05rem; color: #e2e8f0; margin-bottom: 10px; }
+    .subtitle { color: #94a3b8; font-size: 0.9rem; text-align: center; margin-bottom: 20px; }
     .tabs {
       display: flex;
       gap: 8px;
@@ -48,26 +51,26 @@
     }
     .tab.active { background: #3b82f6; color: #fff; }
     label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; }
-    input {
+    input, select {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #334155;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
       outline: none;
     }
-    input:focus { border-color: #3b82f6; }
+    input:focus, select:focus { border-color: #3b82f6; }
     button.primary {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: none;
       border-radius: 8px;
       background: #3b82f6;
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
@@ -85,18 +88,16 @@
     }
     button.link-btn:hover { text-decoration: underline; }
     button.logout {
-      width: 100%;
-      padding: 11px;
+      padding: 8px 16px;
       border: 1px solid #ef4444;
       border-radius: 8px;
       background: transparent;
       color: #f87171;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 20px;
     }
-    button.logout:hover { background: rgba(239, 68, 68, 0.12); }
+    button.logout:hover { background: rgba(239, 68, 68, 0.14); }
     .msg {
       margin-top: 14px;
       padding: 10px 12px;
@@ -107,28 +108,114 @@
     }
     .msg.error { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
     .msg.success { display: block; background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
-    .welcome-box { display: none; text-align: center; }
-    .welcome-title { font-size: 1.45rem; color: #60a5fa; margin-bottom: 10px; }
+    .welcome-box { display: none; }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .welcome-title { font-size: 1.4rem; color: #60a5fa; margin-bottom: 4px; }
     .badge {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.15);
+      background: rgba(59, 130, 246, 0.16);
       color: #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .badge.admin { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .badge.moderator { background: rgba(234, 179, 8, 0.18); color: #fde047; }
+    .badge.verified { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .section-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .action-btn {
+      padding: 10px 12px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+    .action-btn:hover { border-color: #3b82f6; background: #26354d; }
+    .action-btn small { display: block; color: #94a3b8; font-weight: 400; margin-top: 2px; font-size: 0.75rem; }
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .inline-row input, .inline-row select { margin-bottom: 0; flex: 1; min-width: 110px; }
+    .inline-row button { width: auto; padding: 10px 14px; }
+    .console {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.8rem;
-      margin: 6px 4px;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
-    .divider {
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .status-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .status-err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .divider { border-top: 1px solid #334155; margin: 18px 0; }
+    .demo-bar {
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid #334155;
-      margin: 18px 0;
+      text-align: center;
     }
+    .demo-bar p { font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px; }
+    .demo-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .demo-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .demo-btn:hover { border-color: #60a5fa; color: #fff; }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="card" id="main-card">
     <div id="auth-section">
       <h1>JWT Auth Portal</h1>
-      <p class="subtitle">FastAPI + PostgreSQL + JWT</p>
+      <p class="subtitle">FastAPI + PostgreSQL + RBAC</p>
 
       <div class="tabs">
         <button class="tab active" id="tab-login" onclick="switchMode('login')">Login</button>
@@ -145,6 +232,16 @@
         <button class="primary" type="submit" id="submit-btn">Sign In</button>
       </form>
       <button class="link-btn" id="forgot-link" onclick="showForgot()">Forgot password?</button>
+
+      <div class="demo-bar" id="demo-bar">
+        <p>Quick-fill Demo Accounts:</p>
+        <div class="demo-btns">
+          <button type="button" class="demo-btn" onclick="fillDemo('user@demo.com')">User</button>
+          <button type="button" class="demo-btn" onclick="fillDemo('moderator@demo.com')">Moderator</button>
+          <button type="button" class="demo-btn" onclick="fillDemo('admin@demo.com')">Admin</button>
+        </div>
+      </div>
+
       <div id="message" class="msg"></div>
     </div>
 
@@ -175,13 +272,78 @@
     </div>
 
     <div id="welcome-section" class="welcome-box">
-      <div class="welcome-title" id="welcome-text"></div>
-      <p class="subtitle" id="user-email"></p>
-      <div>
-        <span class="badge" id="user-role"></span>
-        <span class="badge" id="user-verified"></span>
+      <div class="header-row">
+        <div>
+          <div class="welcome-title" id="welcome-text"></div>
+          <div style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 8px;" id="user-email"></div>
+          <div>
+            <span class="badge" id="user-role"></span>
+            <span class="badge" id="user-verified"></span>
+            <span class="badge" id="user-id"></span>
+          </div>
+        </div>
+        <button class="logout" onclick="logout()">Log Out</button>
       </div>
-      <button class="logout" onclick="logout()">Log Out</button>
+
+      <div class="section-box">
+        <h2>Role-Based Access Control (RBAC) Tester</h2>
+        <div class="btn-grid">
+          <button class="action-btn" onclick="callApi('GET', '/auth/me')">
+            My Profile
+            <small>Any active user</small>
+          </button>
+          <button class="action-btn" onclick="callApi('GET', '/auth/moderator')">
+            Moderator Route
+            <small>Requires: moderator / admin</small>
+          </button>
+          <button class="action-btn" onclick="callApi('GET', '/auth/admin-only')">
+            Admin-Only Route
+            <small>Requires: admin</small>
+          </button>
+          <button class="action-btn" onclick="callApi('GET', '/auth/users')">
+            List All Users
+            <small>Permission: read:users</small>
+          </button>
+        </div>
+
+        <div class="inline-row">
+          <input id="target-user-id" type="number" min="1" placeholder="User ID" />
+          <select id="target-role">
+            <option value="user">user</option>
+            <option value="moderator">moderator</option>
+            <option value="admin">admin</option>
+          </select>
+          <button class="primary" type="button" onclick="updateRole()">Update Role (Admin)</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h2>Sessions, Audit Log &amp; Account Security</h2>
+        <div class="btn-grid">
+          <button class="action-btn" onclick="callApi('GET', '/auth/sessions')">
+            Active Sessions
+            <small>GET /auth/sessions</small>
+          </button>
+          <button class="action-btn" onclick="callApi('GET', '/auth/login-history')">
+            Login History
+            <small>GET /auth/login-history</small>
+          </button>
+          <button class="action-btn" onclick="verifyEmailFlow()">
+            Verify Email
+            <small>Request + Verify token</small>
+          </button>
+          <button class="action-btn" onclick="refreshTokens()">
+            Rotate Refresh Token
+            <small>POST /auth/refresh</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-box" style="margin-bottom: 0;">
+        <h2>Live API Response</h2>
+        <div id="api-status"></div>
+        <pre class="console" id="api-output">Click any button above to test RBAC &amp; security endpoints...</pre>
+      </div>
     </div>
   </div>
 
@@ -189,6 +351,13 @@
     const API_BASE = window.location.port === "5173" ? "http://localhost:8000" : "";
     let mode = "login";
     let accessToken = null;
+    let refreshToken = null;
+
+    function fillDemo(email) {
+      switchMode("login");
+      document.getElementById("email").value = email;
+      document.getElementById("password").value = "DemoPass123!";
+    }
 
     function switchMode(newMode) {
       mode = newMode;
@@ -196,6 +365,7 @@
       document.getElementById("tab-register").classList.toggle("active", mode === "register");
       document.getElementById("submit-btn").textContent = mode === "login" ? "Sign In" : "Create Account";
       document.getElementById("forgot-link").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("demo-bar").style.display = mode === "login" ? "block" : "none";
       clearMessage("message");
     }
 
@@ -223,6 +393,67 @@
       switchMode("login");
     }
 
+    function renderResponse(method, path, status, data) {
+      const statusEl = document.getElementById("api-status");
+      const ok = status >= 200 && status < 300;
+      statusEl.innerHTML = `<span class="status-pill ${ok ? "status-ok" : "status-err"}">${method} ${path} → HTTP ${status}</span>`;
+      document.getElementById("api-output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function callApi(method, path, body = null) {
+      try {
+        const opts = {
+          method,
+          headers: { Authorization: "Bearer " + accessToken }
+        };
+        if (body !== null) {
+          opts.headers["Content-Type"] = "application/json";
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(API_BASE + path, opts);
+        const data = await res.json().catch(() => ({}));
+        renderResponse(method, path, res.status, data);
+        return { res, data };
+      } catch (err) {
+        renderResponse(method, path, 0, { error: "Network error" });
+        return null;
+      }
+    }
+
+    async function updateRole() {
+      const userId = document.getElementById("target-user-id").value;
+      const role = document.getElementById("target-role").value;
+      if (!userId) {
+        renderResponse("PATCH", "/auth/users/{id}/role", 400, { detail: "Enter a User ID first" });
+        return;
+      }
+      await callApi("PATCH", `/auth/users/${userId}/role`, { role });
+    }
+
+    async function verifyEmailFlow() {
+      const req = await callApi("POST", "/auth/request-verification");
+      if (!req || !req.res.ok || !req.data.verification_token) return;
+      const ver = await callApi("POST", "/auth/verify-email", { token: req.data.verification_token });
+      if (ver && ver.res.ok) {
+        await loadProfile();
+      }
+    }
+
+    async function refreshTokens() {
+      if (!refreshToken) return;
+      const res = await fetch(API_BASE + "/auth/refresh", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: refreshToken })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.access_token) {
+        accessToken = data.access_token;
+        refreshToken = data.refresh_token;
+      }
+      renderResponse("POST", "/auth/refresh", res.status, data);
+    }
+
     async function loadProfile() {
       if (!accessToken) return;
 
@@ -241,12 +472,20 @@
 
       document.getElementById("welcome-text").textContent = `Hello ${displayName}, welcome to JWT!`;
       document.getElementById("user-email").textContent = user.email;
-      document.getElementById("user-role").textContent = `Role: ${user.role}`;
-      document.getElementById("user-verified").textContent = user.is_verified ? "Verified" : "Unverified";
+      document.getElementById("user-id").textContent = `ID: ${user.id}`;
+
+      const roleBadge = document.getElementById("user-role");
+      roleBadge.textContent = `Role: ${user.role}`;
+      roleBadge.className = "badge " + (user.role === "admin" ? "admin" : user.role === "moderator" ? "moderator" : "");
+
+      const verBadge = document.getElementById("user-verified");
+      verBadge.textContent = user.is_verified ? "Verified" : "Unverified";
+      verBadge.className = "badge " + (user.is_verified ? "verified" : "");
 
       document.getElementById("auth-section").style.display = "none";
       document.getElementById("forgot-section").style.display = "none";
       document.getElementById("welcome-section").style.display = "block";
+      document.getElementById("main-card").classList.add("wide");
     }
 
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
@@ -278,6 +517,7 @@
         }
 
         accessToken = data.access_token;
+        refreshToken = data.refresh_token;
         document.getElementById("auth-form").reset();
         await loadProfile();
       } catch (err) {
@@ -349,15 +589,18 @@
         }).catch(() => {});
       }
       accessToken = null;
+      refreshToken = null;
       localStorage.removeItem("access_token");
       document.getElementById("auth-form").reset();
       document.getElementById("welcome-section").style.display = "none";
+      document.getElementById("main-card").classList.remove("wide");
       document.getElementById("auth-section").style.display = "block";
+      document.getElementById("api-status").innerHTML = "";
+      document.getElementById("api-output").textContent = "Click any button above to test RBAC & security endpoints...";
       clearMessage("message");
     }
 
     localStorage.removeItem("access_token");
-
     function clearAllForms() {
       document.getElementById("auth-form").reset();
       document.getElementById("email").value = "";
@@ -366,7 +609,6 @@
       document.getElementById("reset-token").value = "";
       document.getElementById("new-password").value = "";
     }
-
     window.addEventListener("pageshow", () => {
       clearAllForms();
       setTimeout(clearAllForms, 50);
